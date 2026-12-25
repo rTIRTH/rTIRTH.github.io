@@ -6,37 +6,7 @@
 <title>Tirth Rohit | Portfolio</title>
 <meta name="claude:search" content="A minimal black and neon personal portfolio for Tirth Rohit, a computer science student. Visitors can browse projects, skills, certificates, coding profiles, workshops, travel and contact details.">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#000;--fg:#e8edf2;--mute:#8b96a3;--line:#1d2630;--neon:#2ef2ff;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--fg);font:300 16px/1.7 Sora,system-ui,sans-serif}
-a{color:var(--fg);text-underline-offset:4px}
-a:hover{color:var(--neon)}
-:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
-.w{max-width:880px;margin:auto;padding:0 22px}
-nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
-nav .w{display:flex;gap:20px;overflow-x:auto;padding-top:14px;padding-bottom:14px;white-space:nowrap;font-size:14px}
-nav a{text-decoration:none}
-header{padding:100px 0 90px}
-h1{font-size:clamp(3rem,12vw,6.5rem);line-height:1;color:transparent;-webkit-text-stroke:2px var(--neon);filter:drop-shadow(0 0 14px var(--neon));margin-bottom:28px}
-header p{max-width:46ch;font-size:1.15rem;margin-bottom:30px}
-.btn{display:inline-block;border:1px solid var(--neon);padding:11px 22px;margin:0 10px 10px 0;text-decoration:none;box-shadow:0 0 12px #2ef2ff55}
-.btn:hover{background:var(--neon);color:#000}
-#msg{color:var(--mute);min-height:1.7em;font-size:14px}
-section{border-top:1px solid var(--line);padding:56px 0}
-h2{font-size:1.6rem;margin-bottom:24px}
-h3{font-size:1.05rem;font-weight:400;color:var(--neon)}
-.row{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:14px 0}
-.row p{color:var(--mute)}
-@media(max-width:600px){.row{grid-template-columns:1fr}header{padding:60px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-li{display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:6px 12px 6px 6px;min-height:42px;font-size:14px}
-li img{width:30px;height:30px;padding:3px;background:#fff;border-radius:4px}
-li:not(:has(img)){padding-left:12px}
-#about p{max-width:65ch}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav><div class="w"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#coding">Coding profiles</a><a href="#journey">Workshops & travel</a><a href="#contact">Contact</a></div></nav>
@@ -58,23 +28,12 @@ li:not(:has(img)){padding-left:12px}
 </section>
 
 <section id="skills"><h2>Skills</h2>
-<div id="skill-list"></div>
-<script>
-const groups = {
-  "Languages": [["C++","cplusplus"],["Python","python"],["Java","java"],["JavaScript","javascript"],["SQL","azuresqldatabase"]],
-  "Frontend": [["HTML","html5"],["CSS","css3"],["React","react"]],
-  "Backend": [["Node.js","nodejs"],["Express","express"],["Flask","flask"],["Django","django","plain"],["FastAPI","fastapi"],["REST APIs"]],
-  "Databases": [["MySQL","mysql"],["PostgreSQL","postgresql"],["MongoDB","mongodb"]],
-  "Tools & platforms": [["Git","git"],["GitHub","github"],["AWS","amazonwebservices","original-wordmark"],["Linux","linux"],["Android","android"],["Android Studio","androidstudio"]],
-  "AI/ML": [["LLMs"],["RAG"]]
-};
-const base = "https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/";
-document.getElementById("skill-list").innerHTML = Object.entries(groups).map(([title, items]) =>
-  `<div class="row"><h3>${title}</h3><ul>${items.map(([name, slug, type = "original"]) =>
-    `<li>${slug ? `<img src="${base}${slug}/${slug}-${type}.svg" alt="">` : ""}${name}</li>`
-  ).join("")}</ul></div>`
-).join("");
-</script>
+<div class="row"><h3>Languages</h3><ul><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/cplusplus/cplusplus-original.svg" alt="">C++</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/python/python-original.svg" alt="">Python</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/java/java-original.svg" alt="">Java</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="">JavaScript</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="">SQL</li></ul></div>
+<div class="row"><h3>Frontend</h3><ul><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/html5/html5-original.svg" alt="">HTML</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/css3/css3-original.svg" alt="">CSS</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/react/react-original.svg" alt="">React</li></ul></div>
+<div class="row"><h3>Backend</h3><ul><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/nodejs/nodejs-original.svg" alt="">Node.js</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/express/express-original.svg" alt="">Express</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/flask/flask-original.svg" alt="">Flask</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/django/django-plain.svg" alt="">Django</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/fastapi/fastapi-original.svg" alt="">FastAPI</li><li>REST APIs</li></ul></div>
+<div class="row"><h3>Databases</h3><ul><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/mysql/mysql-original.svg" alt="">MySQL</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/postgresql/postgresql-original.svg" alt="">PostgreSQL</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/mongodb/mongodb-original.svg" alt="">MongoDB</li></ul></div>
+<div class="row"><h3>Tools &amp; platforms</h3><ul><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/git/git-original.svg" alt="">Git</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/github/github-original.svg" alt="">GitHub</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="">AWS</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linux/linux-original.svg" alt="">Linux</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/android/android-original.svg" alt="">Android</li><li><img src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/androidstudio/androidstudio-original.svg" alt="">Android Studio</li></ul></div>
+<div class="row"><h3>AI/ML</h3><ul><li>LLMs</li><li>RAG</li></ul></div>
 </section>
 
 <section id="certificates"><h2>Certificates</h2>
