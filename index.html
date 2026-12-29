@@ -41,13 +41,45 @@
 </section>
 
 <section id="coding"><h2>Coding profiles</h2>
-<div class="row"><h3>GitHub</h3><a href="https://github.com/rTIRTH" target="_blank" rel="noopener">rTIRTH</a></div>
-<div class="row"><h3>LeetCode</h3><a href="https://leetcode.com/u/r_Tirth/" target="_blank" rel="noopener">r_Tirth</a></div>
-<div class="row"><h3>CodeChef</h3><a href="https://www.codechef.com/users/r_tirth" target="_blank" rel="noopener">r_tirth</a></div>
-<div class="row"><h3>Codeforces</h3><a href="https://codeforces.com/profile/r_Tirth" target="_blank" rel="noopener">r_Tirth</a></div>
-<div class="row"><h3>GeeksforGeeks</h3><a href="https://www.geeksforgeeks.org/user/tirthrohlmzs/" target="_blank" rel="noopener">tirthrohlmzs</a></div>
-</section>
+<div class="cards">
+  <a class="card" href="https://github.com/rTIRTH" target="_blank" rel="noopener">
+    <h3><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg" alt="">GitHub</h3>
+    <p>rTIRTH</p><p id="gh">View repositories</p>
+  </a>
+  <a class="card" href="https://leetcode.com/u/r_Tirth/" target="_blank" rel="noopener">
+    <h3><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/leetcode.svg" alt="">LeetCode</h3>
+    <img class="preview" src="https://leetcard.jacoblin.cool/r_Tirth?theme=dark" alt="LeetCode statistics">
+  </a>
+  <a class="card" href="https://codeforces.com/profile/r_Tirth" target="_blank" rel="noopener">
+    <h3><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/codeforces.svg" alt="">Codeforces</h3>
+    <p>r_Tirth</p><p id="cf">View profile</p>
+  </a>
+  <a class="card" href="https://www.codechef.com/users/r_tirth" target="_blank" rel="noopener">
+    <h3><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/codechef.svg" alt="">CodeChef</h3>
+    <p>r_tirth</p><p>Add solved count and rating</p>
+  </a>
+  <a class="card" href="https://www.geeksforgeeks.org/user/tirthrohlmzs/" target="_blank" rel="noopener">
+    <h3><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/geeksforgeeks.svg" alt="">GeeksforGeeks</h3>
+    <p>tirthrohlmzs</p><p>Add solved count and score</p>
+  </a>
+</div>
+<script>
+const show = (id, text) => document.getElementById(id).textContent = text;
+const get = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject());
 
+get("https://api.github.com/users/rTIRTH")
+  .then(d => show("gh", `${d.public_repos} public repos · ${d.followers} followers`))
+  .catch(() => {});
+
+get("https://codeforces.com/api/user.status?handle=r_Tirth")
+  .then(d => {
+    const solved = new Set(d.result.filter(s => s.verdict === "OK")
+      .map(s => `${s.problem.contestId}-${s.problem.index}`));
+    show("cf", `${solved.size} problems solved`);
+  })
+  .catch(() => {});
+</script>
+</section>
 <section id="journey"><h2>Workshops & travel</h2>
 <div class="row"><h3>Workshop name</h3><p>Where, when and what you learned</p></div>
 <div class="row"><h3>Trip or event</h3><p>Place, date and a short memory</p></div>

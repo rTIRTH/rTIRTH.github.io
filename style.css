@@ -43,3 +43,9 @@ h2{font-size:clamp(1.6rem,2.6vw,2.4rem)}
   #projects h2{grid-column:1/-1;margin:0}
   #projects .row{grid-template-columns:1fr;align-content:start;border:1px solid var(--line);padding:24px}
 }
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{border:1px solid var(--line);padding:22px;text-decoration:none}
+.card:hover{border-color:var(--neon);box-shadow:0 0 16px #2ef2ff55}
+.card h3{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{width:36px;height:36px;padding:6px;background:#fff;border-radius:6px}
+.preview{display:block;width:100%;height:auto}
