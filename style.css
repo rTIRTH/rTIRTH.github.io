@@ -66,3 +66,7 @@ h2{font-size:clamp(1.6rem,2.6vw,2.4rem)}
 .bronze{background:#ffab91}.silver{background:#cfd8dc}
 header{padding:clamp(48px,7vw,100px) 0 40px}
 header .intro{font-size:1rem;color:var(--mute);max-width:70ch}
+.card{position:relative;cursor:pointer}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card a:focus-visible{outline:none}
+.card:focus-within{border-color:var(--neon);box-shadow:0 0 16px #2ef2ff55}
