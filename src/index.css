@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--bg:#05060a;--box:#0d0f17;--ink:#eef1f8;--mute:#9aa3b8;--line:#232838;--edge:#2b3145;--accent:#5ef2ff;--neon:#2ef2ff;--on:#05060a}
+:root.light{--bg:#f6f8fb;--box:#fff;--ink:#10141f;--mute:#4a5468;--line:#d5dbe6;--edge:#c3cbd9;--accent:#007c89;--neon:#007c89;--on:#fff}
+html{scroll-behavior:smooth}
+body{@apply bg-bg font-sans text-ink}
+.outline-name{color:transparent;-webkit-text-stroke:2px var(--neon);filter:drop-shadow(0 0 16px var(--neon))}
+.light .outline-name{filter:none}
