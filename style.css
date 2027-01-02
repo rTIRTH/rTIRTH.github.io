@@ -64,5 +64,19 @@ h1{display:flex;flex-wrap:wrap;column-gap:.3em;margin:18px 0 28px;font:700 clamp
 .dock button:focus:not(:focus-visible){outline:none}
 .dock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project{grid-template-columns:1fr}}
-@media(max-width:680px){.grid,#work .grid{grid-template-columns:1fr}nav{border-radius:24px}.box{padding:22px}}
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .grid,#work .grid{grid-template-columns:1fr}
+  .box{padding:22px}
+  nav{justify-content:center;border-radius:24px;padding:14px}
+  nav div{justify-content:center}
+  header{min-height:calc(100svh - 120px);padding-bottom:0}
+  h1{-webkit-text-stroke-width:1.5px}
+  .intro{font-size:18px}
+  .dock{right:12px;bottom:12px;flex-direction:row;padding:4px}
+  .dock button{width:34px;height:34px}
+  #contact{padding-bottom:72px}
+}
