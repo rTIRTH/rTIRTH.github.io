@@ -11,6 +11,7 @@
 <div class="wrap">
   <nav><b>TR<i>.</i></b><div>
     <a href="#work">Work</a><a href="#skills">Skills</a><a href="#profiles">Profiles</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Light mode"></button>
   </div></nav>
 
   <header>
@@ -90,6 +91,20 @@ document.getElementById("profile-list").innerHTML = profiles.map(([name, site, u
     <div class="tiles">${stats.split(",").map(s => { const [v, l] = s.split(":"); return `<div><b>${v}</b>${l}</div>`; }).join("")}</div>
     ${chart ? `<img class="chart" src="${chart}" alt="${name} activity" onerror="this.remove()">` : ""}
   </a>`).join("");
+
+const toggle = document.getElementById("theme");
+const setTheme = light => {
+  document.documentElement.classList.toggle("light", light);
+  toggle.setAttribute("aria-checked", light);
+};
+let saved = false;
+try { saved = localStorage.getItem("theme") === "light"; } catch {}
+setTheme(saved);
+toggle.onclick = () => {
+  const light = !document.documentElement.classList.contains("light");
+  setTheme(light);
+  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch {}
+};
 </script>
 </body>
 </html>
