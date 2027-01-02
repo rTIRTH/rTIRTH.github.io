@@ -12,8 +12,6 @@
   <nav><b>TR<i>.</i></b><div>
     <a href="#work">Work</a><a href="#skills">Skills</a><a href="#profiles">Profiles</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
     <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Light mode"></button>
-  </div></nav>
-
   <header>
     <p class="label">CSE · PARUL UNIVERSITY · 2028</p>
     <h1 aria-label="Tirth Rohit">
@@ -60,6 +58,15 @@
   </section>
 </div>
 
+<div class="dock">
+  <button id="sun" type="button" aria-label="Light mode">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+  </button>
+  <button id="moon" type="button" aria-label="Dark mode">
+    <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+  </button>
+</div>
+
 <script>
 const skills = {
   "Languages": "C++:cplusplus,Python:python,Java:java,JavaScript:javascript,SQL",
@@ -92,19 +99,18 @@ document.getElementById("profile-list").innerHTML = profiles.map(([name, site, u
     ${chart ? `<img class="chart" src="${chart}" alt="${name} activity" onerror="this.remove()">` : ""}
   </a>`).join("");
 
-const toggle = document.getElementById("theme");
+const sun = document.getElementById("sun"), moon = document.getElementById("moon");
 const setTheme = light => {
   document.documentElement.classList.toggle("light", light);
-  toggle.setAttribute("aria-checked", light);
+  sun.setAttribute("aria-pressed", light);
+  moon.setAttribute("aria-pressed", !light);
+  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch {}
 };
 let saved = false;
 try { saved = localStorage.getItem("theme") === "light"; } catch {}
 setTheme(saved);
-toggle.onclick = () => {
-  const light = !document.documentElement.classList.contains("light");
-  setTheme(light);
-  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch {}
-};
+sun.onclick = () => setTheme(true);
+moon.onclick = () => setTheme(false);
 </script>
 </body>
 </html>
